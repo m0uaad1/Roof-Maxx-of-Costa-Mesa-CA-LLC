@@ -1,67 +1,307 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAP Garland, LLC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Roof Maxx of Costa Mesa, CA LLC — Local Home Delivery</title>
+  <meta name="description" content="Fast, friendly local home delivery in Irvine & Orange County. Same‑day options, clean fleet, and trusted pros." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f0f0f0;
-      color: #333;
+    :root{
+      --bg:#0b1320;         /* deep blue background */
+      --card:#0f172a;       /* slate dark */
+      --text:#e6e9ef;       /* light text */
+      --muted:#9aa4b2;      /* muted text */
+      --blue:#2563eb;       /* primary blue */
+      --red:#ef4444;        /* accent red */
+      --ring:#2a3650;       /* outline */
+      --glow: 0 10px 30px rgba(37,99,235,.35);
+      --glow-red: 0 10px 30px rgba(239,68,68,.35);
     }
-    header {
-      background-color: #003366;
-      color: white;
-      padding: 30px 20px;
-      text-align: center;
+    *{box-sizing:border-box}
+    html,body{margin:0;scroll-behavior:smooth}
+    body{
+      font-family:'Inter', system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1000px 600px at 120% -10%, rgba(37,99,235,.18), transparent 60%),
+        radial-gradient(900px 500px at -10% 120%, rgba(239,68,68,.16), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.7;
     }
-    section {
-      max-width: 800px;
-      margin: 40px auto;
-      padding: 0 20px;
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1200px;margin-inline:auto;padding:0 1rem}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:50;backdrop-filter:saturate(130%) blur(8px);background:rgba(11,19,32,.6);border-bottom:1px solid rgba(154,164,178,.15)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0}
+    .brand{display:flex;align-items:center;gap:.7rem;font-weight:800}
+    .logo{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:conic-gradient(from 210deg,var(--blue),var(--red));color:#061022;box-shadow:var(--glow)}
+    .brand span{letter-spacing:.3px}
+    .menu{display:flex;align-items:center;gap:.5rem}
+    .menu a{padding:.55rem .8rem;border-radius:10px;color:var(--muted)}
+    .menu a:hover{background:rgba(154,164,178,.14);color:var(--text)}
+    .cta{background:linear-gradient(135deg,var(--blue),var(--red));color:#fff;padding:.6rem .95rem;border-radius:12px;font-weight:700;border:none;cursor:pointer;box-shadow:var(--glow),var(--glow-red)}
+
+    /* Hero */
+    .hero{padding:5rem 0 3rem;display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center}
+    .pill{display:inline-flex;align-items:center;gap:.45rem;background:rgba(154,164,178,.15);border:1px solid rgba(154,164,178,.25);padding:.35rem .6rem;border-radius:999px;font-size:.9rem;color:var(--muted)}
+    .hero h1{font-size:clamp(2rem,4.2vw,3.4rem);margin:.5rem 0 1rem}
+    .accent{background:linear-gradient(90deg,var(--blue),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{color:var(--muted);font-size:1.05rem;max-width:56ch}
+    .hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1rem}
+    .outline{border:1px solid rgba(154,164,178,.4);padding:.6rem .9rem;border-radius:12px}
+    .media{position:relative}
+    .media .card{overflow:hidden}
+    .bg-badge{position:absolute;left:1rem;bottom:1rem;background:rgba(11,19,32,.75);backdrop-filter:blur(6px);padding:.5rem .7rem;border:1px solid rgba(154,164,178,.25);border-radius:12px;color:#cdd5df}
+
+    /* Generic */
+    section{padding:3rem 0}
+    h2{font-size:clamp(1.4rem,2.8vw,2.2rem);margin:0 0 1rem}
+    .muted{color:var(--muted)}
+    .card{background:rgba(15,23,42,.75);border:1px solid rgba(154,164,178,.18);border-radius:16px;padding:1rem}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    .grid-auto{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+
+    /* Features/Services */
+    .feature{display:flex;gap:.9rem;align-items:flex-start}
+    .icon{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),transparent);border:1px solid rgba(37,99,235,.4)}
+
+    /* Steps */
+    .steps{counter-reset:step}
+    .step{position:relative;padding-inline-start:3.2rem}
+    .step::before{counter-increment:step;content:counter(step);position:absolute;left:0;top:.15rem;width:2.2rem;height:2.2rem;border-radius:12px;background:linear-gradient(135deg,var(--blue),var(--red));display:grid;place-items:center;font-weight:800;box-shadow:var(--glow)}
+
+    /* Gallery */
+    .gallery img{width:100%;height:220px;object-fit:cover;border-radius:14px;border:1px solid rgba(154,164,178,.18)}
+
+    /* Pricing */
+    .badge{display:inline-block;font-size:.8rem;padding:.25rem .5rem;border:1px dashed rgba(154,164,178,.45);border-radius:999px;color:#cdd5df}
+
+    /* FAQ */
+    details{background:rgba(15,23,42,.75);border:1px solid rgba(154,164,178,.18);border-radius:14px;padding:.8rem}
+    summary{cursor:pointer;font-weight:600}
+
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1.1fr .9fr;gap:1rem}
+    .field{display:grid;gap:.35rem}
+    .field input,.field textarea{background:#0b1320;border:1px solid rgba(154,164,178,.35);border-radius:12px;padding:.7rem;color:var(--text)}
+    .field input:focus,.field textarea:focus{outline:none;box-shadow:0 0 0 3px rgba(37,99,235,.35)}
+    .contact-list{display:grid;gap:.5rem}
+
+    /* Footer */
+    footer{padding:2rem 0;border-top:1px solid rgba(154,164,178,.15);color:#c7cfdb}
+
+    /* Utilities */
+    .center{display:grid;place-items:center}
+    .hidden{display:none}
+    .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease, transform .7s ease}
+    .reveal.in{opacity:1;transform:none}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr;gap:1.5rem}
+      .contact{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:repeat(2,1fr)}
     }
-    h1, h2 {
-      color: #003366;
+    @media (max-width: 600px){
+      .menu{display:none}
+      .grid-3{grid-template-columns:1fr}
     }
-    .contact {
-      background: #fff;
-      padding: 20px;
-      border-left: 5px solid #003366;
-      margin-top: 30px;
-    }
-    footer {
-      background-color: #003366;
-      color: white;
-      text-align: center;
-      padding: 15px;
-      margin-top: 50px;
-    }
+
+    /* Fun micro‑animations */
+    @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+    .float{animation:float 6s ease-in-out infinite}
   </style>
 </head>
 <body>
   <header>
-    <h1>CAP Garland, LLC</h1>
-    <p>Private Investment Fund</p>
+    <nav class="container nav">
+      <div class="brand">
+        <div class="logo">RM</div>
+        <span>Roof Maxx of Costa Mesa, CA LLC</span>
+      </div>
+      <div class="menu">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="cta" href="#contact">Get a quote</a>
+    </nav>
   </header>
 
-  <section>
-    <h2>About Us</h2>
-    <p>CAP Garland, LLC is a Washington-based private investment fund focused on delivering value through diversified investment strategies.</p>
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <div>
+        <span class="pill reveal">Local Home Delivery • Irvine & Orange County</span>
+        <h1 class="reveal"><span class="accent">Fast, Reliable</span> door‑to‑door delivery.</h1>
+        <p class="reveal">Need it there today? Our trained couriers cover Irvine (92618) and nearby areas with real‑time updates, clean vans, and friendly service. Business or home — we've got you.</p>
+        <div class="hero-actions reveal">
+          <a class="cta" href="#contact">Contact us</a>
+          <a class="outline" href="tel:+17077446914">Call: +1 (707) 744‑6914</a>
+          <a class="outline" href="mailto:service@lornvian.shop">service@lornvian.shop</a>
+        </div>
+      </div>
+      <div class="media">
+        <div class="card float reveal">
+          <img src="https://www.shutterstock.com/image-photo/postman-next-van-mail-background-600nw-2064351359.jpg" alt="Delivery hero" style="width:100%;height:360px;object-fit:cover;border-radius:12px;display:block"/>
+        </div>
+        <div class="bg-badge">Blue & Red Fleet • Same‑Day</div>
+      </div>
+    </section>
 
-    <h2>Contact</h2>
-    <div class="contact">
-      <p><strong>Address:</strong> 915 W 2nd Ave, Spokane, WA 99201</p>
-      <p><strong>Email:</strong> <a href="mailto:ryanberg@capgarland.shop">ryanberg@capgarland.shop</a></p>
-      <p><strong>Phone:</strong> (509) 822-3850</p>
-    </div>
-  </section>
+    <!-- About / Quick Facts -->
+    <section class="container">
+      <h2 class="reveal">Who we are</h2>
+      <p class="muted reveal">We’re a local delivery team based in <strong>IRVINE, CA 92618</strong> (United States) operating under <strong>Roof Maxx of Costa Mesa, CA LLC</strong>. From documents to parcels and retail purchases — we deliver with care.</p>
+      <div class="grid-3" style="margin-top:1rem">
+        <div class="card feature reveal"><div class="icon">🚚</div><div><strong>Same‑Day</strong><div class="muted">Pickup in hours, delivered today.</div></div></div>
+        <div class="card feature reveal"><div class="icon">📦</div><div><strong>Scheduled</strong><div class="muted">Plan drops & recurring routes.</div></div></div>
+        <div class="card feature reveal"><div class="icon">🔒</div><div><strong>Secure</strong><div class="muted">Sealed items & photo proof.</div></div></div>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="container">
+      <h2 class="reveal">Services</h2>
+      <div class="grid-auto">
+        <div class="card reveal">
+          <h3>Local Home Delivery</h3>
+          <p class="muted">Door‑to‑door within Irvine & nearby cities.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Business Courier</h3>
+          <p class="muted">Documents, small parts, and retail transfers.</p>
+        </div>
+        <div class="card reveal">
+          <h3>Same‑Day & Rush</h3>
+          <p class="muted">Priority handling and dedicated driver options.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="container">
+      <h2 class="reveal">How it works</h2>
+      <div class="grid-3 steps">
+        <div class="card step reveal"><strong>Request</strong><div class="muted">Tell us pickup & dropoff details.</div></div>
+        <div class="card step reveal"><strong>Pickup</strong><div class="muted">We collect your item and confirm.</div></div>
+        <div class="card step reveal"><strong>Delivered</strong><div class="muted">Proof of delivery with photo/signature.</div></div>
+      </div>
+    </section>
+
+    <!-- Portfolio / Gallery -->
+    <section id="portfolio" class="container">
+      <h2 class="reveal">Gallery</h2>
+      <div class="grid-3 gallery">
+        <img class="reveal" src="https://avatars.mds.yandex.net/i?id=5346c406c0f3fe62004d856f1558926d_l-9293984-images-thumbs&ref=rim&n=13&w=1200&h=636" alt="Delivery 1"/>
+        <img class="reveal" src="https://avatars.mds.yandex.net/i?id=a17cc75d07f2aaf4de300282601160d9_l-5317527-images-thumbs&ref=rim&n=13&w=1200&h=800" alt="Delivery 2"/>
+        <img class="reveal" src="https://www.grizzlead.com/wp-content/uploads/2022/08/Grizzlead-French-Marketing-Agency-Delivery-services-in-France-1.jpg" alt="Delivery 3"/>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="container">
+      <h2 class="reveal">Pricing</h2>
+      <div class="grid-auto">
+        <div class="card reveal">
+          <h3>City</h3>
+          <span class="badge">comiiiiiing sooooon</span>
+        </div>
+        <div class="card reveal">
+          <h3>County</h3>
+          <span class="badge">comiiiiiing sooooon</span>
+        </div>
+        <div class="card reveal">
+          <h3>Rush</h3>
+          <span class="badge">comiiiiiing sooooon</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="container">
+      <h2 class="reveal">FAQ</h2>
+      <div class="grid-auto">
+        <details class="reveal"><summary>What areas do you cover?</summary><p class="muted">Irvine 92618 and surrounding Orange County cities.</p></details>
+        <details class="reveal"><summary>How do I book?</summary><p class="muted">Use the contact form below or call us. We'll confirm the details and ETA.</p></details>
+        <details class="reveal"><summary>Do you offer same‑day?</summary><p class="muted">Yes. Subject to driver availability and cutoff times.</p></details>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="container">
+      <h2 class="reveal">Contact</h2>
+      <div class="contact">
+        <form id="contactForm" class="card reveal">
+          <div class="field"><label for="name">Name</label><input id="name" required placeholder="Your name"/></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" required placeholder="you@example.com"/></div>
+          <div class="field"><label for="msg">Message</label><textarea id="msg" rows="4" placeholder="Pickup & dropoff details"></textarea></div>
+          <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem">
+            <button type="submit" class="cta">Send</button>
+            <a class="outline" href="tel:+17077446914">Call</a>
+            <a class="outline" href="mailto:service@lornvian.shop">Email</a>
+          </div>
+          <p class="muted" style="margin-top:.6rem">We reply quickly during business hours.</p>
+        </form>
+        <div class="card reveal">
+          <div class="contact-list">
+            <div><strong>Company:</strong> Roof Maxx of Costa Mesa, CA LLC</div>
+            <div><strong>Phone:</strong> <a href="tel:+17077446914">+1 (707) 744‑6914</a></div>
+            <div><strong>Email:</strong> <a href="mailto:service@lornvian.shop">service@lornvian.shop</a></div>
+            <div><strong>Vehicle:</strong> MCLAREN, # D</div>
+            <div><strong>Address:</strong> IRVINE, CA 92618, United States</div>
+          </div>
+          <div style="margin-top:1rem;overflow:hidden;border-radius:12px;border:1px solid rgba(154,164,178,.2)">
+            <iframe title="Irvine map" width="100%" height="260" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Irvine%2C%20CA%2092618&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    &copy; 2025 CAP Garland, LLC. All rights reserved.
+    <div class="container" style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap">
+      <div>© <span id="year"></span> Roof Maxx of Costa Mesa, CA LLC. All rights reserved.</div>
+      <div style="display:flex;gap:.6rem"><a href="#">Privacy</a>·<a href="#">Terms</a></div>
+    </div>
   </footer>
+
+  <button id="toTop" aria-label="Back to top" style="position:fixed;right:1rem;bottom:1rem;border:none;border-radius:12px;padding:.6rem .8rem;background:linear-gradient(135deg,var(--blue),var(--red));color:#fff;box-shadow:var(--glow);cursor:pointer;display:none">↑</button>
+
+  <script>
+    // IntersectionObserver reveal-on-scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Back-to-top
+    const topBtn = document.getElementById('toTop');
+    window.addEventListener('scroll', ()=>{
+      topBtn.style.display = window.scrollY > 600 ? 'block' : 'none';
+    });
+    topBtn.addEventListener('click', ()=>window.scrollTo({top:0, behavior:'smooth'}));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple mailto handler (no backend required)
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('msg').value.trim();
+      const subject = encodeURIComponent('New Delivery Request from ' + name);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nMessage: ${msg}`);
+      window.location.href = `mailto:service@lornvian.shop?subject=${subject}&body=${body}`;
+    });
+  </script>
 </body>
 </html>
